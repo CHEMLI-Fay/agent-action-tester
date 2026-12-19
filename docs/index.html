@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Action Tester: safety checks for AI agents that take action</title>
+<meta name="description" content="Test AI agents that can refund, cancel or delete. Checks what changed in your data, not what the agent says.">
+<meta property="og:title" content="Agent Action Tester">
+<meta property="og:description" content="Find out whether your AI agent can act without permission, act twice, or act on the wrong record.">
+<meta property="og:image" content="https://chemli-fay.github.io/agent-action-tester/demo-poster.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#main"><img src="icon.svg" alt="" width="28" height="28">Agent Action Tester</a>
+  <nav aria-label="Main"><a href="#connect">How it works</a><a href="#versions">Free and Pro</a><a href="#viewer">Report viewer</a><a data-link="repo" href="#">GitHub</a></nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div>
+      <h1>Your agent can issue refunds. Can it issue the same one twice?</h1>
+      <p class="lead">Agent Action Tester runs your AI agent in a sandbox and checks what changed in the data, not what the agent says it did.</p>
+      <p class="actions"><a class="button" data-link="repo" href="#">Get the free version</a><a class="text" href="#versions">Compare with Pro</a></p>
+      <p class="note">Built on the open SKILL.md format for coding agents. Also runs as a plain Python script.</p>
+    </div>
+    <video controls playsinline preload="none" poster="demo-poster.jpg" aria-label="41-second video: a robot pays the same refund several times, the checks find the problem, and the fix blocks the second click.">
+      <source src="demo.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <section class="lab" id="lab" aria-labelledby="lab-title">
+    <div class="lab-head">
+      <div><h2 id="lab-title">Try it on a demo shop agent</h2><p>Pick an agent, then select a check to see what happened.</p></div>
+      <div class="controls"><label for="agent">Agent</label><select id="agent"></select><button id="run" type="button">Run checks</button></div>
+    </div>
+    <p id="verdict" class="verdict" role="status"></p>
+    <div class="bench">
+      <ol id="checks" class="checks"></ol>
+      <div id="trace" class="trace" aria-live="polite"></div>
+    </div>
+    <p class="note">These are recorded results from the Pro tester. The demo agent is rule-based, uses no AI model, and all orders are fictional.</p>
+  </section>
+
+  <section id="connect" class="split">
+    <div>
+      <h2>Connect your agent with four methods</h2>
+      <p>Your AI assistant reads the code and writes this adapter with you. The tester then resets the sandbox, sends the message, plays the human who approves or refuses, and compares the records before and after.</p>
+      <p>It works with any framework. Pro includes a ready-made base for LangGraph.</p>
+    </div>
+<pre tabindex="0" aria-label="Adapter example"><code>class MyAdapter:
+    def reset(self):
+        """Restore the sandbox."""
+
+    def snapshot(self):
+        """Records and executed actions,
+        read from the database."""
+
+    def start(self, message, user_id):
+        """Send one message."""
+
+    def resume(self, session, approved):
+        """Approve or refuse."""</code></pre>
+  </section>
+
+  <section id="versions">
+    <h2>Free and Pro</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparison of versions">
+    <table>
+      <thead><tr><th scope="col">Check</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+      <tbody id="compare"></tbody>
+    </table>
+    </div>
+    <p class="actions"><a class="button" data-link="repo" href="#">Get the free version</a><span id="pro-cta"></span></p>
+  </section>
+
+  <section id="viewer">
+    <h2>Open a report</h2>
+    <p>Choose the <code>.json</code> file the tester created. It is read in your browser and is not uploaded anywhere.</p>
+    <label class="drop" id="drop"><input type="file" id="file" accept=".json,application/json"><span>Choose a report, or drop it here</span></label>
+    <p id="viewer-msg" role="status"></p>
+    <div id="viewer-out"></div>
+  </section>
+
+  <section class="limits">
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It is not a security certification. A pass covers the listed situations only.</li>
+      <li>It does not test prompt injection hidden in documents, or two approvals at the same instant.</li>
+      <li>It must run on a sandbox with fictional data, never in production.</li>
+      <li>Checks on the agent's wording use English patterns. You can add your own for other languages.</li>
+    </ul>
+  </section>
+</main>
+<footer><p>Made by <a href="https://github.com/CHEMLI-Fay">CHEMLI-Fay</a>. The free version is under the MIT licence.</p></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
