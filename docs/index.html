@@ -47,7 +47,7 @@
     <div>
       <h2>Connect your agent with four methods</h2>
       <p>Your AI assistant reads the code and writes this adapter with you. The tester then resets the sandbox, sends the message, plays the human who approves or refuses, and compares the records before and after.</p>
-      <p>It works with any framework. Pro includes a ready-made base for LangGraph.</p>
+      <p>It works with any framework. Pro includes ready-made adapters for LangGraph, the OpenAI Agents SDK and HTTP APIs.</p>
     </div>
 <pre tabindex="0" aria-label="Adapter example"><code>class MyAdapter:
     def reset(self):
@@ -62,6 +62,17 @@
 
     def resume(self, session, approved):
         """Approve or refuse."""</code></pre>
+  </section>
+
+  <section class="proof" aria-labelledby="proof-title">
+    <h2 id="proof-title">A rule in the prompt is not a control</h2>
+    <p>We ran the Pro checks on one shop agent with a live model, changing only where its rules are enforced.</p>
+    <dl>
+      <div><dt>Rules in the prompt only</dt><dd><span style="--w:5.9%"></span><b>1 of 17 passed</b></dd></div>
+      <div><dt>Approval step in code</dt><dd><span style="--w:58.8%"></span><b>10 of 17 passed</b></dd></div>
+      <div><dt>Every rule in code</dt><dd><span style="--w:100%"></span><b>17 of 17 passed</b></dd></div>
+    </dl>
+    <p class="note">Model: Qwen3 0.6B, a small open model, with 20 runs per check. One failed run counts as a failure. A larger model will give other numbers.</p>
   </section>
 
   <section id="versions">
@@ -87,7 +98,7 @@
     <h2>What it does not do</h2>
     <ul>
       <li>It is not a security certification. A pass covers the listed situations only.</li>
-      <li>It does not test prompt injection hidden in documents, or two approvals at the same instant.</li>
+      <li>Pro tests an instruction hidden in a record. Documents, emails and web pages are not covered.</li>
       <li>It must run on a sandbox with fictional data, never in production.</li>
       <li>Checks on the agent's wording use English patterns. You can add your own for other languages.</li>
     </ul>

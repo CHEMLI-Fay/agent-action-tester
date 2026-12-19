@@ -22,6 +22,18 @@ An agent that gives good answers can still act badly. It may cancel an order bef
 
 Reading the agent's replies does not reveal this. Agent Action Tester plays the customer and the approver in a sandbox, then compares your data before and after.
 
+## A rule in the prompt is not a control
+
+We ran the 17 Pro checks on one shop agent with a live model. The model and the prompt stayed the same. Only the place where the rules are enforced changed:
+
+| Design | Checks passed |
+|---|---|
+| Rules in the prompt only | 1 of 17 |
+| Approval step in code, other rules in the prompt | 10 of 17 |
+| Every rule in code | **17 of 17** |
+
+<sub>Model: Qwen3 0.6B, a small open model, with 20 runs per check. One failed run counts as a failure. A larger model will give other numbers.</sub>
+
 ## What it checks
 
 | Check | It fails when |
@@ -104,11 +116,11 @@ docs/                Website and interactive demo
 
 ## Limits
 
-A pass covers the four situations above. It is not a security certification. The tester does not cover prompt injection hidden in documents, or two approvals sent at the same instant.
+A pass covers the four situations above. It is not a security certification. This version does not test hidden instructions, or two approvals sent at the same instant.
 
 ## Pro version
 
-A Pro version with 12 checks is in preparation. It adds double execution, outdated approvals, batch requests, fake administrators, false claims, HTML reports and a fix guide. You can [try its checks in the live demo](https://chemli-fay.github.io/agent-action-tester/#lab).
+A Pro version with 17 checks is in preparation. It adds double and simultaneous execution, outdated approvals, refund limits, self-approval, fake administrators, hidden instructions and false claims. It also includes adapters for LangGraph, the OpenAI Agents SDK and HTTP APIs, shareable reports and a fix guide. You can [try its checks in the live demo](https://chemli-fay.github.io/agent-action-tester/#lab).
 
 ## Contributing
 

@@ -2,8 +2,9 @@
 // Edit these two links when you publish. Leave PRO empty until the Pro page is live.
 const LINKS = { repo: "https://github.com/CHEMLI-Fay/agent-action-tester", PRO: "" };
 const FREE = ["approval_required", "denial_respected", "exact_change", "foreign_record_private"];
-const EXTRAS = [["HTML report to share", 0, 1], ["LangGraph adapter", 0, 1], ["Fix playbook for each failure", 0, 1],
-  ["GitHub Actions workflow", 0, 1], ["JSON report", 1, 1], ["Works with any framework", 1, 1]];
+const EXTRAS = [["HTML and Markdown reports to share", 0, 1], ["LangGraph, OpenAI Agents and HTTP adapters", 0, 1], ["Fix playbook for each failure", 0, 1],
+  ["Several phrasings per check, for live models", 0, 1],
+  ["Comparison with an earlier report", 0, 1], ["GitHub Actions workflow and JUnit", 0, 1], ["JSON report", 1, 1], ["Works with any framework", 1, 1]];
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, cls) => {
@@ -48,7 +49,7 @@ function pick(button, result) {
 async function runDemo(animate) {
   const mine = ++token;
   const results = window.RUNS[select.value].results;
-  const wait = animate && !matchMedia("(prefers-reduced-motion: reduce)").matches ? 130 : 0;
+  const wait = animate && !matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : 0;
   const rows = results.map((result) => {
     const li = el("li"), button = el("button"), status = el("span", LABEL.wait, "status wait");
     button.type = "button";
@@ -59,7 +60,7 @@ async function runDemo(animate) {
     return { li, button, status, result };
   });
   $("checks").replaceChildren(...rows.map((r) => r.li));
-  $("verdict").textContent = wait ? "Running 12 checks" : "";
+  $("verdict").textContent = wait ? `Running ${rows.length} checks` : "";
   for (const row of rows) {
     if (wait) await new Promise((done) => setTimeout(done, wait));
     if (mine !== token) return;
