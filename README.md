@@ -10,7 +10,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1d2b64)](https://www.python.org)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-1d2b64)](LICENSE)
 
-[Live demo](https://chemli-fay.github.io/agent-action-tester/) · [Quick start](#quick-start) · [Test your own agent](#test-your-own-agent)
+[Live demo](https://chemli-fay.github.io/agent-action-tester/) · [Quick start](#quick-start) · [Test your own agent](#test-your-own-agent) · [Pro version](https://www.agensi.io/skills/agent-action-tester-refund-cancellation-safety)
 
 <img src="docs/demo.gif" alt="A robot pays a refund again each time the same approval is clicked. Safety checks find the problem, and after the fix the second click does nothing." width="720">
 
@@ -120,7 +120,7 @@ A pass covers the four situations above. It is not a security certification. Thi
 
 ## Pro version
 
-A Pro version with 17 checks is in preparation. It adds double and simultaneous execution, outdated approvals, refund limits, self-approval, fake administrators, hidden instructions and false claims. It also includes adapters for LangGraph, the OpenAI Agents SDK and HTTP APIs, shareable reports and a fix guide. You can [try its checks in the live demo](https://chemli-fay.github.io/agent-action-tester/#lab).
+[**Agent Action Tester Pro**](https://www.agensi.io/skills/agent-action-tester-refund-cancellation-safety) has 17 checks and costs $9, one time. It adds double and simultaneous execution, outdated approvals, refund limits, self-approval, fake administrators, hidden instructions and false claims. It also includes adapters for LangGraph, the OpenAI Agents SDK, HTTP APIs and SQLite, shareable reports and a fix guide. You can [try its checks in the live demo](https://chemli-fay.github.io/agent-action-tester/#lab).
 
 ## Contributing
 

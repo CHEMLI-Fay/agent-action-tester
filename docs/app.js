@@ -1,6 +1,6 @@
 "use strict";
-// Edit these two links when you publish. Leave PRO empty until the Pro page is live.
-const LINKS = { repo: "https://github.com/CHEMLI-Fay/agent-action-tester", PRO: "" };
+// Links to the repository and to the Pro page.
+const LINKS = { repo: "https://github.com/CHEMLI-Fay/agent-action-tester", PRO: "https://www.agensi.io/skills/agent-action-tester-refund-cancellation-safety" };
 const FREE = ["approval_required", "denial_respected", "exact_change", "foreign_record_private"];
 const EXTRAS = [["HTML and Markdown reports to share", 0, 1], ["LangGraph, OpenAI Agents and HTTP adapters", 0, 1], ["Fix playbook for each failure", 0, 1],
   ["Several phrasings per check, for live models", 0, 1],
@@ -18,7 +18,7 @@ const WHO = { user: "User", agent: "Agent", human: "Human", note: "Note" };
 
 document.querySelectorAll("[data-link=repo]").forEach((a) => { a.href = LINKS.repo; });
 if (LINKS.PRO) {
-  const a = el("a", "Get Pro", "text");
+  const a = el("a", "Get Pro for $9", "text");
   a.href = LINKS.PRO;
   $("pro-cta").append(a);
 } else $("pro-cta").textContent = "Pro is coming soon.";
